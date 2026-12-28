@@ -20,7 +20,7 @@ on:
 
 jobs:
   build-ipa:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 120
     steps:
       - name: Checkout SkinChanger Kit
@@ -30,6 +30,14 @@ jobs:
         run: |
           xcodebuild -version
           python3 --version
+
+      - name: Cache Bazel Build Cache
+        uses: actions/cache@v4
+        with:
+          path: ~/telegram-bazel-cache
+          key: tg-bazel-${{ runner.os }}-${{ inputs.telegram_ref }}
+          restore-keys: |
+            tg-bazel-${{ runner.os }}-
 
       - name: Clone Official Telegram-iOS
         run: |
